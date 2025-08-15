@@ -1,0 +1,38 @@
+schema_version: 1
+context:
+  name: ${{ load_from_file("../pyproject.toml").project.name }}
+  version: ${{ env.get("PACKAGE_VERSION", default="0.1.0") }}
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+source:
+  path: ..
+build:
+  script: $PYTHON -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+tests:
+- python:
+    imports:
+    - hello_pixi
+about:
+  homepage: https://github.com/millsks/hello-pixi
+  repository: https://github.com/millsks/hello-pixi
+  documentation: https://github.com/millsks/hello-pixi#readme
+  summary: A Python project managed with pixi
+  description: 'This project uses pixi for dependency management and hatchling with
+    hatch-vcs for building.'
+extra:
+  recipe-maintainers:
+  - millsks
+requirements:
+  build:
+  - python-build
+  - hatchling
+  - hatch-vcs
+  host:
+  - python >=3.12
+  - pip
+  - hatchling
+  - hatch-vcs
+  run:
+  - python >=3.12
